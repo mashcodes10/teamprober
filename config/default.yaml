@@ -1,0 +1,80 @@
+# Default configuration for Disaster Response Survivor Detection System
+
+# Device configuration
+device: "cpu"  # Options: cpu, cuda, mps
+model_path: null
+damage_model_path: null
+human_presence_model_path: null
+
+# Image preprocessing
+preprocessing:
+  target_size: [512, 512]
+  normalize: true
+  enhance_contrast: true
+  remove_noise: true
+
+# Heatmap generation weights
+heatmap_weights:
+  damage: 0.3
+  accessibility: 0.2
+  human_presence: 0.4
+  temporal: 0.1
+
+# Damage assessment
+damage_assessment:
+  confidence_threshold: 0.5
+  damage_types:
+    - "no_damage"
+    - "minor_damage"
+    - "moderate_damage"
+    - "severe_damage"
+    - "destroyed"
+
+# Accessibility analysis
+accessibility:
+  road_width_threshold: 3.0
+  obstacle_height_threshold: 2.0
+  clearance_radius: 10
+  threshold: 0.6
+
+# Human presence detection
+human_presence:
+  confidence_threshold: 0.5
+  min_object_area: 10
+  object_classes:
+    - "background"
+    - "person"
+    - "vehicle"
+
+# Temporal analysis
+temporal:
+  time_decay_factor: 0.1
+  urgency_threshold: 24  # hours
+  coverage_history_path: "coverage_history.json"
+
+# Heatmap thresholds
+heatmap_threshold: 0.1
+priority_threshold: 0.7
+
+# Real-time processing
+real_time: false
+stream_buffer_size: 10
+
+# Output configuration
+output_format: "png"
+save_explainable_layers: true
+output_quality: 95
+
+# Visualization
+visualization:
+  colormap: "hot"
+  alpha: 0.7
+  dpi: 300
+  figsize: [12, 8]
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "prober.log"
+  json_format: false
+  log_dir: "logs"

@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  prober:
+    build: .
+    container_name: disaster-survivor-detection
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - PYTHONPATH=/app/src
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    command: python examples/basic_usage.py
+    restart: unless-stopped
+
+  # Optional: Jupyter notebook for interactive analysis
+  jupyter:
+    build: .
+    container_name: prober-jupyter
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./config:/app/config
+      - ./notebooks:/app/notebooks
+    environment:
+      - PYTHONPATH=/app/src
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8888:8888"
+    command: >
+      bash -c "pip install jupyter notebook &&
+               jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --notebook-dir=/app/notebooks"
+    restart: unless-stopped
+
+  # Optional: Redis for caching (if needed for real-time processing)
+  redis:
+    image: redis:7-alpine
+    container_name: prober-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  data:
+  output:
+  logs:
